@@ -1,0 +1,8 @@
+retry:
+  max_attempts: 5
+  backoff: exponential
+  base_delay: 2
+recovery:
+  on_failure:
+    - action: NotifyAdmin
+    - action: PowerCycle

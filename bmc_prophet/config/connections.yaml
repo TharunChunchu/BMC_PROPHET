@@ -1,0 +1,11 @@
+bmc_systems:
+  - name: DemoBMC1
+    uri: http://localhost:2453
+    username: root
+    password: 0penBmc
+    type: openbmc-redfish
+  - name: DemoBMC2
+    uri: http://localhost:2444
+    username: root
+    password: 0penBmc
+    type: mock-redfish

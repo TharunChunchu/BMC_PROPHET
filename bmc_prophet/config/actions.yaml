@@ -1,0 +1,39 @@
+- name: OverheatCooling
+  when:
+    sensor: CPU_Temperature
+    condition: '>'
+    threshold: 80
+  then:
+    action: SetFanSpeed
+    params:
+      fan_id: Fan1
+      rpm: 2000
+- name: CriticalOverheat
+  when:
+    sensor: CPU_Temperature
+    condition: '>'
+    threshold: 85
+  then:
+    action: SetFanSpeed
+    params:
+      fan_id: Fan1
+      rpm: 2200
+- name: FanFailure
+  when:
+    sensor: Fan1
+    condition: '<'
+    threshold: 1000
+  then:
+    action: PowerCycle
+    params:
+      delay: 5
+- name: AmbientHigh
+  when:
+    sensor: Ambient_Temperature
+    condition: '>'
+    threshold: 35
+  then:
+    action: SetFanSpeed
+    params:
+      fan_id: Fan2
+      rpm: 1800

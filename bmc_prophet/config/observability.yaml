@@ -1,0 +1,42 @@
+sensors:
+  - name: CPU_Temperature
+    type: temperature
+    path: /redfish/v1/Chassis/1/Thermal
+    thresholds:
+      warning: 70
+      critical: 80
+  - name: Ambient_Temperature
+    type: temperature
+    path: /redfish/v1/Chassis/1/Thermal
+    thresholds:
+      warning: 35
+      critical: 40
+  - name: Fan1
+    type: fan
+    path: /redfish/v1/Chassis/1/Thermal
+    thresholds:
+      warning: 1000
+      critical: 1500
+  - name: Fan2
+    type: fan
+    path: /redfish/v1/Chassis/1/Thermal
+    thresholds:
+      warning: 1000
+      critical: 1500
+
+rules:
+  - name: Overheat
+    sensor: CPU_Temperature
+    condition: '>'
+    threshold: 75
+    severity: critical
+  - name: Fan1Failure
+    sensor: Fan1
+    condition: '<'
+    threshold: 1000
+    severity: critical
+  - name: Fan2Failure
+    sensor: Fan2
+    condition: '<'
+    threshold: 1000
+    severity: critical

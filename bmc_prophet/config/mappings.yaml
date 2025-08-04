@@ -1,0 +1,14 @@
+openbmc-redfish:
+  sensors:
+    - CPU_Temperature
+    - Fan_Speed
+    - Power
+  actions:
+    - SetFanSpeed
+    - PowerCycle
+mock-redfish:
+  sensors:
+    - CPU_Temperature
+    - Fan_Speed
+  actions:
+    - SetFanSpeed
